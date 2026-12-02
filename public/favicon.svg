@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Dispatch Desk">
+  <rect width="32" height="32" rx="8" fill="#110E0B"/>
+  <rect x="1" y="1" width="30" height="30" rx="7" stroke="#E39B45" stroke-width="1"/>
+  <path d="M11.4 8.6c-2.7 1.15-4.3 3.5-4.3 7.4s1.6 6.25 4.3 7.4" stroke="#F3EBE0" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M13.6 9.4h6.6M16.9 9.4v13.2" stroke="#F3EBE0" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M22 9.4h1.15c2.7 0 4.55 2.35 4.55 6.6s-1.85 6.6-4.55 6.6H22V9.4z" stroke="#F3EBE0" stroke-width="1.7" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,3 @@
+email,business_name,contact_name,city,trade,website,batch,status,attempts,last_attempt_date,sales_tone_stage,replies,last_reply_date,reply_summary,opt_out_requested,opt_out_date,skip_reason,notes,updated_at
+ellen@northbank.example,"Northbank Plumbing, LLC",Ellen Voss,Washougal,Plumbing,https://northbank.example,Referral,contacted,1,2026-11-27,1,0,,,0,,,Follow-up is the day 5 touch,2026-11-27T20:00:00.000Z
+robin@millplain.example,Mill Plain Painting,Robin Shaw,Vancouver,Painting,https://millplain.example,Clark County list,opted_out,1,2026-11-24,0,0,,,1,2026-11-26T20:00:00.000Z,Asked to be left off the list.,Stop,2026-11-24T20:00:00.000Z

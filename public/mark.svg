@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="markTitle">
+  <title id="markTitle">Dispatch Desk</title>
+  <circle cx="32" cy="32" r="29.2" stroke="#F3EBE0" stroke-width="2.2"/>
+  <circle cx="32" cy="32" r="24.4" stroke="#E39B45" stroke-width="1.35"/>
+  <path stroke="#F3EBE0" stroke-width="1.8" stroke-linecap="square" d="M32 3.2v5.4M32 55.4v5.4M3.2 32h5.4M55.4 32h5.4"/>
+  <path d="M32 11.4l3.4 6.6h-6.8L32 11.4z" fill="#E39B45"/>
+  <circle cx="32" cy="30.5" r="1.85" fill="#E39B45"/>
+  <path d="M13.5 40c6-7 11 6 18.2-.4 7.4-6.6 11.6-6 18.6 1.2" stroke="#F3EBE0" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M15.5 45.6c5.2-5.4 9.4 4.6 15.8 0 6.4-4.8 10.2-4.2 16.2 1.3" stroke="#E39B45" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
