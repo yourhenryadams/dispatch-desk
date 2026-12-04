@@ -32,6 +32,7 @@ npm run preview
 ## What you can do
 
 - See bot health, follow-ups due, today's video and phone appointments, setup cash, monthly recurring revenue, net margin, and hours shops got back.
+- Opening a warning or failed bot shows that status and the same failure reason at the top of the shop drawer. The status tile tooltip still shows the reason.
 - Open a bot with `grokbot://app/v1/agent?id=<bot-id>`, or ping its webhook. An empty webhook stays a demo ping and does not leave the browser.
 - Filter the pipeline by stage, trade, and due date. Search shops, people, and towns.
 - Log an attempt, a reply, a note, or a stage change. The third attempt closes the cadence. Opt-out is a permanent lock.

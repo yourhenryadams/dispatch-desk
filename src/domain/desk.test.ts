@@ -15,7 +15,7 @@ import { dueSentence } from "./copy.ts";
 import { exportOutreachCsv, importOutreachCsv, OUTREACH_COLUMNS } from "./csv.ts";
 import { appointmentsForDay, assignAppointmentBot } from "./appointments.ts";
 import { addDays, calendarDay, formatClock, todayInDesk, zonedInstant } from "./dates.ts";
-import { countLights, healthFromSignals } from "./health.ts";
+import { countLights, drawerStatusAlert, healthFromSignals, lightNote } from "./health.ts";
 import { hoursSaved, monthMoney, owedLines, receivables } from "./money.ts";
 import { supportRows } from "./support.ts";
 import { roiLines } from "./roi.ts";
@@ -358,6 +358,46 @@ describe("money, health, and ROI", () => {
     expect(money.mrr).toBe(600);
     expect(money.deliveryCost).toBe(2 * 3 * 80 + 2 * 80);
     expect(money.netMargin).toBe(1600 - money.deliveryCost);
+  });
+
+  it("shows a failed bot's status and reason on the shop drawer", () => {
+    const ridge = {
+      health: "Critical" as const,
+      statusNote: "Morning run failed. Inbox auth refused.",
+      lastError: "Morning run failed. Inbox auth refused.",
+    };
+    expect(drawerStatusAlert(ridge)).toEqual({
+      health: "Critical",
+      reason: lightNote(ridge),
+    });
+  });
+
+  it("shows a warning reason from the note or the last error", () => {
+    const fromError = {
+      health: "Warning" as const,
+      statusNote: "  ",
+      lastError: "OAuth token expires in 36h. Re-auth before morning run.",
+    };
+    expect(drawerStatusAlert(fromError)).toEqual({
+      health: "Warning",
+      reason: "OAuth token expires in 36h. Re-auth before morning run.",
+    });
+    expect(drawerStatusAlert(fromError)?.reason).toBe(lightNote(fromError));
+    expect(
+      drawerStatusAlert({
+        health: "Critical",
+        statusNote: "Inbox auth refused.",
+        lastError: "older error",
+      })?.reason,
+    ).toBe("Inbox auth refused.");
+  });
+
+  it("leaves healthy bots and blank failures off the drawer", () => {
+    expect(drawerStatusAlert({ health: "Active", statusNote: "", lastError: "stale" })).toBeNull();
+    expect(drawerStatusAlert({ health: "Ready", statusNote: "Fine", lastError: "" })).toBeNull();
+    expect(drawerStatusAlert({ health: "Warning", statusNote: "   ", lastError: "  " })).toBeNull();
+    expect(drawerStatusAlert({ health: "Critical", statusNote: "", lastError: "" })).toBeNull();
+    expect(drawerStatusAlert(null)).toBeNull();
   });
 
   it("derives heartbeat state from auth, errors, and stale runs", () => {

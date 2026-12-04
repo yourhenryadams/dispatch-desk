@@ -1400,6 +1400,40 @@ h1 {
   grid-row: 1 / span 3;
 }
 
+.status-alert {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: #3c1e1a;
+  border: 1px solid rgba(212, 83, 62, 0.55);
+  color: #f6ddd6;
+}
+
+.status-alert[data-health="Warning"] {
+  background: #2e2816;
+  border-color: rgba(230, 195, 90, 0.55);
+  color: #f6edd4;
+}
+
+.status-alert-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.status-alert p:last-child {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .facts {
   margin: 0;
 }

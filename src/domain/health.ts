@@ -32,9 +32,27 @@ export function countLights(bots: readonly Bot[]): Record<BotLight, number> {
   return counts;
 }
 
+export type DrawerStatusAlert = {
+  health: "Warning" | "Critical";
+  reason: string;
+};
+
+function alertReason(bot: Pick<Bot, "statusNote" | "lastError">): string {
+  return bot.statusNote.trim() || bot.lastError.trim();
+}
+
 export function lightNote(bot: Pick<Bot, "health" | "statusNote" | "lastError">): string {
   if (bot.health === "Warning" || bot.health === "Critical") {
-    return bot.statusNote.trim() || bot.lastError.trim() || bot.health;
+    return alertReason(bot) || bot.health;
   }
   return bot.health;
+}
+
+export function drawerStatusAlert(
+  bot: Pick<Bot, "health" | "statusNote" | "lastError"> | null,
+): DrawerStatusAlert | null {
+  if (!bot || (bot.health !== "Warning" && bot.health !== "Critical")) return null;
+  const reason = alertReason(bot);
+  if (!reason) return null;
+  return { health: bot.health, reason };
 }

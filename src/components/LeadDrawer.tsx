@@ -9,6 +9,7 @@ import {
   stageTone,
 } from "../domain/copy.ts";
 import { formatInstant } from "../domain/dates.ts";
+import { drawerStatusAlert } from "../domain/health.ts";
 import { roiLines, roiPlainText } from "../domain/roi.ts";
 import { LOSS_REASONS, MANUAL_STAGES, type ManualStage } from "../domain/types.ts";
 import { focusable } from "../desk/focus.ts";
@@ -83,6 +84,7 @@ function LeadPanel({ lead, desk }: { lead: NonNullable<DeskController["selected"
   }, [copied]);
 
   const bot = desk.snapshot.bots.find((item) => item.id === lead.assignedBotId) ?? null;
+  const statusAlert = drawerStatusAlert(bot);
   const block = attemptBlock(lead);
   const choices = MANUAL_STAGES.filter((stage) => stage !== lead.stage);
   const stageValue = choices.includes(nextStage) ? nextStage : (choices[0] ?? "Replied");
@@ -97,6 +99,7 @@ function LeadPanel({ lead, desk }: { lead: NonNullable<DeskController["selected"
         role="dialog"
         aria-modal="true"
         aria-labelledby="shop-title"
+        aria-describedby={statusAlert ? "shop-status-alert" : undefined}
       >
         <header className="drawer-head">
           <p className="kicker">
@@ -110,6 +113,16 @@ function LeadPanel({ lead, desk }: { lead: NonNullable<DeskController["selected"
             Close
           </button>
         </header>
+
+        {statusAlert ? (
+          <div id="shop-status-alert" className="status-alert" role="alert" data-health={statusAlert.health}>
+            <p className="status-alert-status">
+              <i className="dot" data-light={statusAlert.health} aria-hidden="true" />
+              {statusAlert.health}
+            </p>
+            <p>{statusAlert.reason}</p>
+          </div>
+        ) : null}
 
         <p>{dueSentence(lead, desk.today)}</p>
         <p className="meta num">Attempts {attemptLabel(lead.attemptCount)}</p>
