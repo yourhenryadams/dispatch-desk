@@ -33,6 +33,7 @@ function LeadPanel({ lead, desk }: { lead: NonNullable<DeskController["selected"
   const [nextStage, setNextStage] = useState<ManualStage>("Replied");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState("");
+  const [alertHidden, setAlertHidden] = useState(false);
   const closeShop = desk.closeShop;
 
   useEffect(() => {
@@ -101,6 +102,7 @@ function LeadPanel({ lead, desk }: { lead: NonNullable<DeskController["selected"
         aria-labelledby="shop-title"
         aria-describedby={statusAlert ? "shop-status-alert" : undefined}
       >
+        <div className="drawer-body">
         <header className="drawer-head">
           <p className="kicker">
             {lead.trade} · {lead.city}
@@ -115,12 +117,33 @@ function LeadPanel({ lead, desk }: { lead: NonNullable<DeskController["selected"
         </header>
 
         {statusAlert ? (
-          <div id="shop-status-alert" className="status-alert" role="alert" data-health={statusAlert.health}>
-            <p className="status-alert-status">
-              <i className="dot" data-light={statusAlert.health} aria-hidden="true" />
-              {statusAlert.health}
-            </p>
-            <p>{statusAlert.reason}</p>
+          <div className="status-anchor">
+            <div
+              id="shop-status-alert"
+              className={alertHidden ? "status-alert is-dismissed" : "status-alert"}
+              role="alert"
+              data-health={statusAlert.health}
+            >
+              <div className="status-alert-bar">
+                <p className="status-alert-status">
+                  <i className="dot" data-light={statusAlert.health} aria-hidden="true" />
+                  {statusAlert.health}
+                </p>
+                {alertHidden ? null : (
+                  <button
+                    type="button"
+                    className="status-alert-hide"
+                    onClick={() => {
+                      setAlertHidden(true);
+                      ref.current?.querySelector<HTMLElement>(".drawer-head .btn")?.focus();
+                    }}
+                  >
+                    Hide
+                  </button>
+                )}
+              </div>
+              <p className="status-alert-reason">{statusAlert.reason}</p>
+            </div>
           </div>
         ) : null}
 
@@ -342,6 +365,7 @@ function LeadPanel({ lead, desk }: { lead: NonNullable<DeskController["selected"
             <p className="notes">{lead.notes}</p>
           </section>
         ) : null}
+        </div>
       </div>
     </div>
   );
